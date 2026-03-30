@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be Mine?</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(-45deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff69b4;
+            font-size: 20px;
+            animation: float 6s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            text-align: center;
+            max-width: 800px;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .proposal-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(3rem, 8vw, 6rem);
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .message-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px 0;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transform: translateY(50px);
+            opacity: 0;
+            animation: slideUp 1s ease forwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-card:nth-child(1) { animation-delay: 0.5s; }
+        .message-card:nth-child(2) { animation-delay: 1s; }
+        .message-card:nth-child(3) { animation-delay: 1.5s; }
+        .message-card:nth-child(4) { animation-delay: 2s; }
+        .message-card:nth-child(5) { animation-delay: 2.5s; }
+
+        @keyframes slideUp {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .message-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #e91e63;
+            margin-bottom: 20px;
+        }
+
+        .message-text {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #ff6b6b, #feca57);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 600;
+        }
+
+        .proposal-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 30px 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            font-family: 'Dancing Script', cursive;
+            font-weight: 700;
+        }
+
+        .proposal-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            animation: glow 2s infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(56, 239, 125, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(56, 239, 125, 0.8); }
+        }
+
+        .no-btn {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+            position: relative;
+        }
+
+        .no-btn:hover {
+            transform: translateY(-5px) !important;
+        }
+
+        .final-message {
+            font-size: 1.2rem;
+            color: #666;
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 15px;
+            }
+            
+            .message-card {
+                padding: 30px 20px;
+                margin: 20px 0;
+            }
+            
+            .proposal-box {
+                padding: 15px 30px;
+                font-size: 1.2rem;
+                margin: 20px 5px;
+                display: block;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    
+    <div class="container">
+        <h1 class="proposal-title">My Love</h1>
+        
+        <div class="message-card">
+            <h2 class="message-title">From the first moment...</h2>
+            <p class="message-text">
+                From the first moment I saw you laddu, my heart knew you were special. 
+                Your <span class="highlight">smile</span> lights up my darkest days, 
+                and your laughter is my favorite melody.
+            </p>
+        </div>
+
+        <div class="message-card">
+            <h2 class="message-title">Every day with you...</h2>
+            <p class="message-text">
+                Every day with you laddu feels like a beautiful dream. 
+                You've shown me what true <span class="highlight">love</span> really means,
+                and I can't imagine my life without you miss cutiiee.
+            </p>
+        </div>
+
+        <div class="message-card">
+            <h2 class="message-title">You are my everything</h2>
+            <p class="message-text">
+                You are my best friend, my greatest adventure, 
+                and the love of my life. 
+                My world is complete because you're in it.
+            </p>
+        </div>
+
+        <div class="message-card">
+            <h2 class="message-title">Today, I ask you...</h2>
+            <p class="message-text">
+                With all my heart, soul, and every beat of my love for you. Laddu...
+            </p>
+            <div style="margin: 30px 0;">
+                <button class="proposal-box yes-btn" onclick="showFinalMessage('YES!')">💍 YES 💍</button>
+                <button class="proposal-box no-btn" onclick="moveButton(this)">❌ No ❌</button>
+            </div>
+        </div>
+
+        <div class="message-card" id="finalMessage" style="display: none;">
+            <h2 class="message-title">You said YES! ❤️</h2>
+            <p class="message-text" style="font-size: 1.5rem;">
+                I promise to love you, cherish you, 
+                and make every day an adventure together. 
+                You are my forever and always! 💕
+            </p>
+            <p class="final-message">
+                Let's create the most beautiful love story ever written...
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Floating hearts animation
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '💖';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            document.getElementById('hearts').appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+
+        // Create hearts continuously
+        setInterval(createHeart, 300);
+
+        // Playful "No" button that moves
+        function moveButton(button) {
+            const rect = button.getBoundingClientRect();
+            const x = event.clientX - rect.left;
+            const y = event.clientY - rect.top;
+            
+            button.style.transform = `translate(${30 - x/10}px, ${30 - y/10}px)`;
+            
+            setTimeout(() => {
+                button.style.transform = 'translateY(-5px)';
+            }, 100);
+        }
+
+        // Show final message
+        function showFinalMessage(answer) {
+            document.getElementById('finalMessage').style.display = 'block';
+            document.querySelector('.message-card:last-child .proposal-box').style.display = 'none';
+            
+            // Extra hearts celebration
+            for(let i = 0; i < 20; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+        }
+
+        // Add sparkle effect on hover
+        document.querySelectorAll('.proposal-box').forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.05)';
+            });
+            
+            btn.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
